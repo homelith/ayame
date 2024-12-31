@@ -83,6 +83,7 @@ type Config struct {
 	CopyWebSocketHeaderNames []string `ini:"copy_websocket_header_names"`
 
 	AuthnWebhookURL      string `ini:"authn_webhook_url"`
+	MyAuthPassword       string `ini:"myauth_password"`
 	DisconnectWebhookURL string `ini:"disconnect_webhook_url"`
 
 	WebhookLogName           string `ini:"webhook_log_name"`
@@ -104,7 +105,7 @@ func NewConfig(configFilePath string) (*Config, error) {
 		return nil, err
 	}
 
-	if config.AuthnWebhookURL != "" {
+	if config.AuthnWebhookURL != "" && config.AuthnWebhookURL != "myauth" {
 		if _, err := url.ParseRequestURI(config.AuthnWebhookURL); err != nil {
 			return nil, err
 		}

@@ -33,6 +33,18 @@ func (c *connection) authnWebhook() (*authnWebhookResponse, error) {
 		return authnWebhookResponse, nil
 	}
 
+	if c.config.AuthnWebhookURL == "myauth" {
+		if *c.signalingKey == c.config.MyAuthPassword {
+			var allowed = true
+			authnWebhookResponse := &authnWebhookResponse{Allowed: &allowed}
+			return authnWebhookResponse, nil
+		} else {
+			err := fmt.Errorf("myauth error")
+			time.Sleep(500 * time.Millisecond)
+			return nil, err
+		}
+	}
+
 	req := &authnWebhookRequest{
 		RoomID:        c.roomID,
 		ClientID:      c.clientID,
